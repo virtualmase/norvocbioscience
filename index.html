@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norvoc Bioscience | Biomedical Intelligence Hub</title>
+    <meta name="description" content="Advancing human longevity through AI-driven biomedical innovation, precision metabolic research, and pharmaceutical excellence.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --deep-slate: #0a0a0b;
+            --ui-border: rgba(0, 243, 255, 0.15);
+        }
+        body {
+            background-color: var(--deep-slate);
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7; /* Optimized for readability */
+        }
+        .mono { font-family: 'Fira Code', monospace; }
+        
+        /* Subtle scanline overlay - reduced opacity for accessibility */
+        .scanlines::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.3;
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 70%);
+        }
+
+        .protocol-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--ui-border);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .protocol-card:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 243, 255, 0.03);
+            transform: translateY(-2px);
+        }
+
+        @keyframes blink { 50% { border-color: transparent; } }
+        .cursor-blink { border-right: 2px solid var(--neon-blue); animation: blink 1s step-end infinite; }
+    </style>
+</head>
+<body x-data="{ mobileMenu: false, lowGlow: false }" :class="lowGlow ? 'low-glow-mode' : ''">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <a href="#main-content" class="sr-only focus:not-sr-only absolute z-[100] bg-cyan-500 text-black p-2">Skip to main content</a>
+
+    <nav class="fixed top-0 w-full z-40 bg-black/90 border-b border-white/10 backdrop-blur-lg px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="mono text-cyan-400 font-bold tracking-wider text-lg">
+                    NORVOC<span class="text-white/50">_BIOSCIENCE</span>
+                </div>
+                <span class="hidden lg:block h-4 w-[1px] bg-white/20"></span>
+                <span class="hidden lg:block mono text-[10px] text-green-500 uppercase tracking-widest">Sys_v.2026.4</span>
+            </div>
+
+            <div class="hidden md:flex gap-10 mono text-[11px] uppercase tracking-widest">
+                <a href="#about" class="text-gray-400 hover:text-cyan-400 transition-colors">01_About</a>
+                <a href="#services" class="text-gray-400 hover:text-cyan-400 transition-colors">02_Solutions</a>
+                <a href="#science" class="text-gray-400 hover:text-cyan-400 transition-colors">03_Research</a>
+                <a href="#contact" class="text-cyan-400 border border-cyan-400/30 px-3 py-1 hover:bg-cyan-400/10 transition-all">04_Connect</a>
+            </div>
+
+            <button @click="mobileMenu = !mobileMenu" class="md:hidden text-white" aria-label="Toggle Menu">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <div x-show="mobileMenu" x-transition class="absolute top-full left-0 w-full bg-black border-b border-cyan-900 p-6 md:hidden">
+            <div class="flex flex-col gap-6 mono text-sm">
+                <a @click="mobileMenu = false" href="#about">01_About_Us</a>
+                <a @click="mobileMenu = false" href="#services">02_Business_Manifest</a>
+                <a @click="mobileMenu = false" href="#science">03_Intelligence</a>
+                <a @click="mobileMenu = false" href="#contact" class="text-cyan-400">04_Contact_Node</a>
+            </div>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <section class="relative min-h-screen flex items-center justify-center px-6 hero-gradient">
+            <div class="max-w-5xl w-full">
+                <div class="inline-block mono text-cyan-500 text-xs mb-6 px-3 py-1 border border-cyan-500/20 bg-cyan-500/5">
+                    // BIOSCIENCE_INTELLIGENCE_INITIATED
+                </div>
+                <h1 class="text-5xl md:text-8xl font-bold text-white mb-8 tracking-tight">
+                    Engineering <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">Human Longevity.</span>
+                </h1>
+                <p class="text-gray-400 text-xl md:text-2xl max-w-3xl mb-12 font-light">
+                    Transforming biomedical R&D into a data-driven protocol for identifying and bridging the gaps in modern health science.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6">
+                    <a href="#contact" class="bg-cyan-500 text-black px-8 py-4 font-bold mono text-sm hover:bg-cyan-400 transition-all text-center">
+                        EXECUTE_INQUIRY
+                    </a>
+                    <div class="flex items-center gap-4 px-4 mono text-xs text-gray-500">
+                        <span class="flex h-2 w-2 rounded-full bg-green-500 animate-pulse"></span>
+                        47_Active_Research_Nodes
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="py-32 px-6 border-t border-white/5">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h2 class="mono text-cyan-500 mb-6 uppercase tracking-widest text-sm font-bold">[[01] System_Overview]</h2>
+                        <h3 class="text-4xl font-bold text-white mb-8">Authentically science-based. Exceptionally adept.</h3>
+                        <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                            Norvoc Bioscience is invested in the betterment of human health through innovative biomedical design. Our approach combines principled business practices with a firm grasp of the evolving home health market.
+                        </p>
+                        <div class="grid grid-cols-2 gap-8 mono text-xs">
+                            <div class="p-4 border border-white/10">
+                                <div class="text-cyan-400 mb-2">INTEGRITY_INDEX</div>
+                                <div class="text-white text-lg">100% Transparency</div>
+                            </div>
+                            <div class="p-4 border border-white/10">
+                                <div class="text-cyan-400 mb-2">INNOVATION_VELOCITY</div>
+                                <div class="text-white text-lg">Predictive R&D</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        
+                        <div class="absolute -bottom-4 -right-4 p-6 bg-cyan-900/20 backdrop-blur-xl border border-cyan-400/30 mono text-[10px] text-cyan-300">
+                            DATA_REF: METABOLIC_PATHWAY_V4
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="py-32 px-6 bg-white/[0.02]">
+            <div class="max-w-7xl mx-auto">
+                <h2 class="mono text-cyan-500 mb-16 text-center">[[02] DEPLOYABLE_SOLUTIONS]</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="protocol-card p-8 group">
+                        <div class="h-12 w-12 border border-cyan-500/30 flex items-center justify-center mono text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-black transition-all">01</div>
+                        <h4 class="text-xl font-bold text-white mb-4 uppercase tracking-wide">Research & Development</h4>
+                        <p class="text-gray-400 text-sm mb-6">Contract R&D and product development focused on identifying the next generation of therapeutic gaps.</p>
+                        <ul class="mono text-[10px] space-y-2 text-gray-500 border-t border-white/10 pt-4">
+                            <li>> PHARMA_RECEPTOR_MAPPING</li>
+                            <li>> CLINICAL_GAP_ANALYSIS</li>
+                        </ul>
+                    </div>
+
+                    <div class="protocol-card p-8 group">
+                        <div class="h-12 w-12 border border-cyan-500/30 flex items-center justify-center mono text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-black transition-all">02</div>
+                        <h4 class="text-xl font-bold text-white mb-4 uppercase tracking-wide">Manufacturing</h4>
+                        <p class="text-gray-400 text-sm mb-6">Scaling health solutions across Pharmaceuticals, Nutraceuticals, and Private Label sectors.</p>
+                        <ul class="mono text-[10px] space-y-2 text-gray-500 border-t border-white/10 pt-4">
+                            <li>> FDA_GMP_COMPLIANCE</li>
+                            <li>> SCALABLE_LOGISTICS_HUB</li>
+                        </ul>
+                    </div>
+
+                    <div class="protocol-card p-8 group">
+                        <div class="h-12 w-12 border border-cyan-500/30 flex items-center justify-center mono text-cyan-500 mb-8 group-hover:bg-cyan-500 group-hover:text-black transition-all">03</div>
+                        <h4 class="text-xl font-bold text-white mb-4 uppercase tracking-wide">Testing Services</h4>
+                        <p class="text-gray-400 text-sm mb-6">Rigorous laboratory testing ensuring every compound meets the absolute standard of safety and efficacy.</p>
+                        <ul class="mono text-[10px] space-y-2 text-gray-500 border-t border-white/10 pt-4">
+                            <li>> PURITY_VERIFICATION_PROT</li>
+                            <li>> REAL_TIME_ANOMALY_DETECTION</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="science" class="py-32 px-6">
+            <div class="max-w-7xl mx-auto text-center mb-16">
+                <h2 class="mono text-cyan-500 mb-4">[[03] INTELLIGENCE_AREAS]</h2>
+                <p class="text-3xl font-bold text-white">Focused on the core pillars of human vitality.</p>
+            </div>
+            
+            <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="p-8 border border-white/10 text-center hover:bg-cyan-500/5 transition-colors">
+                    <div class="text-cyan-400 mono mb-2 uppercase text-[10px]">P_01</div>
+                    <div class="text-white font-bold">Aging</div>
+                </div>
+                <div class="p-8 border border-white/10 text-center hover:bg-cyan-500/5 transition-colors">
+                    <div class="text-cyan-400 mono mb-2 uppercase text-[10px]">P_02</div>
+                    <div class="text-white font-bold">Metabolism</div>
+                </div>
+                <div class="p-8 border border-white/10 text-center hover:bg-cyan-500/5 transition-colors">
+                    <div class="text-cyan-400 mono mb-2 uppercase text-[10px]">P_03</div>
+                    <div class="text-white font-bold">Gene Therapy</div>
+                </div>
+                <div class="p-8 border border-white/10 text-center hover:bg-cyan-500/5 transition-colors">
+                    <div class="text-cyan-400 mono mb-2 uppercase text-[10px]">P_04</div>
+                    <div class="text-white font-bold">Immunology</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact" class="bg-black border-t border-white/10 py-20 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div class="space-y-6">
+                <div class="mono text-cyan-400 text-lg">NORVOC_BIOSCIENCE</div>
+                <p class="text-gray-500 max-w-xs text-sm">
+                    Engineering the future of health through innovative biomedical design.
+                </p>
+                <div class="mono text-[10px] text-gray-600 uppercase">
+                    33.6846° N, 117.8265° W // IRVINE, CA
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-16">
+                <div class="space-y-4">
+                    <div class="mono text-xs text-white">// SYSTEM</div>
+                    <nav class="flex flex-col gap-2 text-sm text-gray-500">
+                        <a href="#about" class="hover:text-cyan-400">About_Us</a>
+                        <a href="#science" class="hover:text-cyan-400">Research</a>
+                        <a href="#" class="hover:text-cyan-400">News_Feed</a>
+                    </nav>
+                </div>
+                <div class="space-y-4">
+                    <div class="mono text-xs text-white">// CONNECT</div>
+                    <nav class="flex flex-col gap-2 text-sm text-gray-500">
+                        <a href="#" class="hover:text-cyan-400">Partner_Login</a>
+                        <a href="#" class="hover:text-cyan-400">Careers</a>
+                        <a href="#" class="hover:text-cyan-400 text-cyan-400">Contact_Query</a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+        
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 flex justify-between items-center text-[10px] mono text-gray-700">
+            <div>COPYRIGHT © 2026 NORVOC BIOSCIENCE, INC.</div>
+            <div class="flex gap-4">
+                <button @click="lowGlow = !lowGlow" class="hover:text-cyan-400 transition-colors">
+                    [TOGGLE_LOW_GLOW_MODE]
+                </button>
+                <span>ENC: AES-256</span>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
